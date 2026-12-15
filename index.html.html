@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAM | پیام‌رسان</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#080d18;--panel:#101a2c;--panel2:#14213a;--line:#263652;--muted:#91a0bd;--text:#eef3ff;--blue:#7188ff;--purple:#8b6cff;--green:#42d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#1a2a4c 0,transparent 35%),var(--bg);color:var(--text);font-family:Vazirmatn,Arial,sans-serif;height:100vh;overflow:hidden}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
+.app{height:100vh;max-width:1600px;margin:auto;display:grid;grid-template-columns:330px 1fr;border-inline:1px solid #1c2a43;background:#0a1221}
+.sidebar{background:#0e1728;border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.side-top{height:78px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:2px;font-size:21px}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#88a0ff,#6455e8);font-size:25px;box-shadow:0 8px 25px #667aff50}
+.icon{border:0;background:transparent;color:#9eadd0;border-radius:10px;padding:9px;display:grid;place-items:center}.icon:hover{background:#ffffff10;color:white}
+.me{margin:17px 15px 24px;padding:13px;background:#17243b;border:1px solid #2a3a59;border-radius:16px;display:flex;align-items:center;gap:11px}.avatar{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#718cff,#7857df);font-weight:800;font-size:17px;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.user{min-width:0;flex:1}.user b,.contact b{display:block;font-size:13px}.user small,.contact small{display:block;color:#8798b9;font-size:11px;direction:ltr;text-align:right}
+.section-title{padding:0 22px 12px;color:#b9c6df;font-size:13px;font-weight:700;display:flex;justify-content:space-between}.search{margin:0 15px 14px;padding:10px 12px;border-radius:11px;background:#121e33;display:flex;gap:9px;align-items:center;color:#8fa0c1}.search input{width:100%;border:0;outline:0;background:none;color:white;font-size:12px}
+.contacts{padding:0 9px;overflow:auto;flex:1}.contact{width:100%;border:0;background:transparent;border-radius:13px;padding:12px;display:flex;align-items:center;gap:11px;text-align:right}.contact:hover,.contact.active{background:#1b2a45}.contact .avatar{width:43px;height:43px}.dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 10px #42d6a080}.side-foot{padding:17px 20px;border-top:1px solid var(--line);color:#8293b4;font-size:11px;display:flex;gap:8px;align-items:center}
+.chat{display:flex;flex-direction:column;min-width:0;background:radial-gradient(ellipse at 50% 30%,#16233e 0,transparent 60%),#0a1120}
+.chat-head{height:78px;display:flex;align-items:center;padding:0 27px;gap:12px;border-bottom:1px solid var(--line);background:#101a2bdc}.chat-head .avatar{width:43px;height:43px}.chat-name{flex:1}.chat-name b{font-size:14px}.chat-name small{display:block;color:#8798b9;font-size:11px;margin-top:3px}.secure{font-size:11px;color:#8ea0c1;display:flex;align-items:center;gap:7px}.secure i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.messages{flex:1;overflow:auto;padding:28px clamp(18px,6vw,90px);display:flex;flex-direction:column;gap:12px}
+.day{align-self:center;background:#182640;border:1px solid #2a3a59;color:#98a8c8;padding:5px 13px;border-radius:20px;font-size:10px;margin:9px 0}
+.msg-row{display:flex;justify-content:flex-start}.msg-row.mine{justify-content:flex-end}.bubble{max-width:min(72%,540px);padding:10px 14px;background:#1a2943;border:1px solid #2b3c5b;border-radius:17px 17px 17px 5px;box-shadow:0 6px 20px #0002}.mine .bubble{background:linear-gradient(140deg,#3b50a2,#35427e);border-color:#5367b5;border-radius:17px 17px 5px 17px}.bubble p{margin:0;font-size:13px;line-height:1.9;white-space:pre-wrap}.meta{display:flex;align-items:center;justify-content:flex-end;gap:5px;color:#a6b5d7;font-size:9px;margin-top:3px}.checks{color:#8ed6ff}.photo{max-width:290px;max-height:230px;border-radius:11px;display:block}.voice{display:flex;align-items:center;gap:10px;min-width:190px}.play{border:0;border-radius:50%;width:35px;height:35px;background:#ffffff20}.wave{height:25px;flex:1;display:flex;align-items:center;gap:3px}.wave i{width:3px;border-radius:5px;background:#b9c8ff;height:var(--h)}.duration{font-size:10px;color:#c5d0ed}
+.composer{margin:0 clamp(14px,4vw,55px) 24px;padding:10px 12px;background:#17243b;border:1px solid #2b3c5b;border-radius:17px;display:flex;align-items:center;gap:9px;box-shadow:0 12px 35px #0003}.composer input{flex:1;min-width:0;background:none;border:0;outline:0;color:white;padding:8px;font-size:13px}.composer input::placeholder{color:#8495b5}.action{border:0;background:transparent;color:#9aabd0;padding:8px;border-radius:10px}.action:hover{background:#ffffff10}.send{border:0;background:linear-gradient(135deg,#7d93ff,#6859e7);width:41px;height:41px;border-radius:12px;display:grid;place-items:center}.empty{margin:auto;text-align:center;color:#92a2c1}.empty .big-icon{width:68px;height:68px;border-radius:23px;background:#1a2945;border:1px solid #34466b;display:grid;place-items:center;margin:0 auto 15px;color:#9aabff;font-size:28px}.empty b{display:block;color:#e9efff;margin-bottom:6px}
+.modal-bg{position:fixed;inset:0;background:#030712bd;backdrop-filter:blur(8px);display:none;place-items:center;padding:18px;z-index:5}.modal{width:min(100%,440px);background:#111d31;border:1px solid #344564;border-radius:22px;padding:24px;box-shadow:0 30px 90px #0009}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h2{margin:0;font-size:20px}.modal p{margin:5px 0 20px;color:#91a1c0;font-size:12px}.profile-edit{text-align:center;margin:15px 0}.profile-edit .avatar{width:76px;height:76px;margin:auto;font-size:25px}.upload{color:#aab8ff;font-size:12px;cursor:pointer;display:inline-block;margin-top:9px}.modal label{display:block;font-size:12px;color:#b7c5df;margin:13px 0 7px}.modal input,.modal textarea{width:100%;background:#0d1729;border:1px solid #2c3c5b;border-radius:11px;color:white;padding:12px;outline:0}.save{width:100%;border:0;border-radius:12px;background:linear-gradient(100deg,#7188ff,#805fe9);padding:13px;margin-top:18px;font-weight:700}
+.notice{position:fixed;bottom:18px;left:18px;background:#1a2c48;border:1px solid #3c5279;color:#dce7ff;padding:11px 15px;border-radius:12px;font-size:12px;display:none;z-index:8}
+
+.login-screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0,#1d3157 0,transparent 45%),#080d18}
+.login-card{width:min(100%,430px);padding:36px;background:linear-gradient(155deg,#121f36,#0e1728);border:1px solid #304362;border-radius:26px;box-shadow:0 30px 100px #0009;text-align:right}
+.login-logo{width:62px;height:62px;margin:0 auto 13px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#88a0ff,#6455e8);font-size:37px;font-weight:800;box-shadow:0 12px 35px #667aff50}
+.login-brand{text-align:center;font-size:26px;font-weight:800;letter-spacing:3px}.login-brand span{color:#8da2ff}
+.login-card h1{text-align:center;font-size:20px;margin:26px 0 7px}.login-card>p{text-align:center;color:#91a1c0;font-size:12px;line-height:2;margin:0 0 24px}
+.login-card label{display:block;color:#bdc9df;font-size:12px;margin:15px 0 7px}
+.login-card input{width:100%;padding:13px 14px;border:1px solid #2c3d5d;background:#0a1426;color:white;border-radius:11px;outline:0}
+.login-card input:focus{border-color:#8195ff;box-shadow:0 0 0 3px #7188ff1c}
+.login-submit{width:100%;border:0;border-radius:12px;padding:14px;margin-top:22px;background:linear-gradient(100deg,#7188ff,#805fe9);color:white;font-weight:700}
+.login-submit span{float:left}.login-error{color:#ff9eaa;font-size:12px;margin-top:12px;min-height:18px;text-align:center}
+.login-security{text-align:center;border-top:1px solid #293a57;padding-top:17px;margin-top:20px;color:#8193b5;font-size:10px}
+.login-bottom{position:absolute;bottom:18px;color:#627494;font-size:9px;letter-spacing:2px}
+
+
+/* BAM feature upgrade */
+.tools{display:flex;gap:7px;align-items:center;margin-right:auto}.tool-btn{border:1px solid #2b3c5b;background:#17243b;color:#b9c8e8;border-radius:11px;padding:8px 11px;font-size:11px}.tool-btn:hover{background:#263a5d;color:#fff}.chat-tools{display:flex;gap:5px}.chat-tools .icon{font-size:17px}.chat-subnav{display:flex;gap:7px;padding:10px 22px;border-bottom:1px solid #263652;background:#0e192b}.chat-subnav button{border:0;background:#17243b;color:#aab9d7;border-radius:9px;padding:7px 12px;font-size:11px}.chat-subnav button.active{background:#354a85;color:#fff}.msg-actions{display:flex;gap:5px;justify-content:flex-end;margin-top:6px;opacity:.0;transition:.15s}.msg-row:hover .msg-actions{opacity:1}.msg-actions button{border:0;background:#ffffff16;color:#dce6ff;border-radius:7px;padding:4px 7px;font-size:11px}.checks.read{color:#55c9ff}.checks.sent{color:#aab7d2}.status-note{font-size:10px;color:#8da0c3}.pinned{display:none;margin:9px 22px 0;padding:9px 13px;border:1px solid #5367a1;background:#1a2a49;border-radius:10px;font-size:11px;color:#dce6ff}.pinned.show{display:block}.typing{font-size:10px;color:#6fe0b5;margin-top:3px;display:none}.side-tabs{display:flex;gap:5px;padding:0 15px 13px}.side-tabs button{flex:1;border:0;border-radius:9px;background:#17243b;color:#8fa1c4;padding:8px 2px;font-size:10px}.side-tabs button.active{background:#354a85;color:#fff}.feature-panel{display:none;position:absolute;z-index:4;top:88px;right:350px;width:min(360px,calc(100vw - 100px));padding:16px;background:#111d31;border:1px solid #344564;border-radius:16px;box-shadow:0 20px 60px #0009}.feature-panel.show{display:block}.feature-panel h3{margin:0 0 12px;font-size:14px}.feature-panel button{border:0;background:#1d2d49;color:#eaf0ff;border-radius:9px;padding:9px 12px;margin:3px;font-size:11px}.feature-panel input{background:#0b1527;border:1px solid #344564;border-radius:9px;color:white;padding:9px;width:100%;margin:5px 0}.unread{background:#7188ff;color:white;border-radius:20px;padding:2px 7px;font-size:9px}.reply-preview{display:none;background:#0d1830;border-right:3px solid #9aabff;border-radius:8px;padding:7px 10px;margin-bottom:7px;font-size:10px;color:#c5d1ef}.reply-preview.show{display:block}.composer{flex-wrap:wrap}.composer .reply-preview{flex-basis:100%}.composer .action.recording{color:#ff8494;background:#57283a}.empty-hint{color:#7f91b4;font-size:11px;text-align:center;margin:15px auto}
+@media(max-width:760px){.tools{display:none}.chat-subnav{padding:8px}.chat-subnav button{padding:7px 8px}.feature-panel{right:85px;top:75px}}
+
+@media(max-width:760px){.app{grid-template-columns:78px 1fr}.side-top{justify-content:center;padding:0}.brand span,.me .user,.me .icon,.section-title,.search,.contact .user,.contact small,.contact .dot,.side-foot{display:none}.me{margin:13px auto 18px;padding:4px;background:none;border:0}.contacts{padding:0 7px}.contact{justify-content:center;padding:10px 0}.chat-head{padding:0 13px}.secure{display:none}.messages{padding:18px 12px}.bubble{max-width:88%}.composer{margin:0 9px 13px}.chat-head{height:68px}.side-top{height:68px}}
+
+/* BAM WHITE SIGNATURE UI */
+:root{--bg:#f4f7fc;--panel:#fff;--panel2:#f7f9fd;--line:#e6ebf3;--muted:#7d8ba3;--text:#17243a;--blue:#356df3;--purple:#7657e8;--green:#16a77a}
+body{background:linear-gradient(135deg,#f7f9fd,#edf2fa);color:#17243a}
+.app{background:#f8faff;border-color:#e7edf6;box-shadow:0 18px 70px #253c6410}
+.sidebar{background:#fff;border-left:1px solid #e8edf5}
+.side-top{border-color:#edf1f7}
+.brand{color:#17243a}.logo{background:linear-gradient(135deg,#4f8cff,#6559e8);box-shadow:0 8px 24px #527cf433}
+.icon{color:#71809a}.icon:hover{background:#edf3ff;color:#285bd4}
+.me{background:linear-gradient(135deg,#f5f8ff,#eef3ff);border:1px solid #e4ebf8}
+.user small,.contact small{color:#8b98ad}
+.section-title{color:#34445f}
+.search{background:#f3f6fb;border:1px solid #edf1f7;color:#8492a8}
+.search input{color:#26354d}.search input::placeholder{color:#a1adbf}
+.contact:hover,.contact.active{background:#f0f5ff}.contact b{color:#26354d}
+.side-foot{border-color:#edf1f7;color:#9aa6b8}
+.chat{background:radial-gradient(ellipse at 50% 20%,#fff 0,transparent 58%),#f7f9fd}
+.chat-head{background:#ffffffed;border-color:#e8edf5}
+.chat-name b{color:#26354d}.chat-name small,.secure{color:#8a97aa}
+.chat-subnav{background:#fff;border-color:#edf1f7}
+.chat-subnav button{background:#f1f4f9;color:#7a879b}
+.chat-subnav button.active{background:#eaf1ff;color:#2f63db}
+.messages{background-image:radial-gradient(#dce5f3 0.7px,transparent .7px);background-size:20px 20px}
+.day{background:#fff;border:1px solid #e8edf5;color:#8a97aa;box-shadow:0 3px 12px #20385b08}
+.bubble{background:#fff;border:1px solid #e8edf5;box-shadow:0 5px 18px #213b6410;color:#26354d}
+.mine .bubble{background:linear-gradient(135deg,#e9f1ff,#eaf0ff);border-color:#d6e3ff;color:#243b65}
+.meta{color:#98a4b5}.checks{color:#2784d8}
+.composer{background:#fff;border:1px solid #e3eaf4;box-shadow:0 12px 35px #20385b12}
+.composer input{color:#24344d}.composer input::placeholder{color:#a0adbf}
+.action{color:#7b8ba3}.action:hover{background:#f0f4fb;color:#356df3}
+.send{background:linear-gradient(135deg,#4b83ff,#6658e8);box-shadow:0 7px 16px #527cf433}
+.empty{color:#8a97aa}.empty .big-icon{background:#eff4ff;border-color:#e0e9fb;color:#5279df}
+.modal-bg{background:#23334d66}.modal{background:#fff;border:1px solid #e8edf5;box-shadow:0 30px 90px #1c315022;color:#26354d}
+.modal p{color:#8794a8}.modal label{color:#52627b}.modal input,.modal textarea{background:#f8faff;border-color:#e2e9f3;color:#26354d}
+.save,.login-submit{background:linear-gradient(100deg,#4c83ff,#705be8);box-shadow:0 8px 18px #5578d526}
+.notice{background:#fff;border:1px solid #dfe7f3;color:#34445f;box-shadow:0 10px 30px #213b6418}
+.login-screen{background:radial-gradient(ellipse at 50% 0,#e4edff 0,transparent 48%),linear-gradient(135deg,#f7f9fd,#edf2fa)}
+.login-card{background:#fff;border:1px solid #e6ecf5;box-shadow:0 30px 100px #1d376015;color:#26354d}
+.login-brand{color:#18263e}.login-brand span{color:#4b7df4}
+.login-card>p{color:#8794a8}.login-card label{color:#52627b}
+.login-card input{border-color:#e2e9f3;background:#f8faff;color:#26354d}
+.login-card input:focus{border-color:#7197f7;box-shadow:0 0 0 3px #7188ff1c}
+.login-security{border-color:#edf1f7;color:#8794a8}.login-bottom{color:#a1adbf}
+.tool-btn{border-color:#e2e9f3;background:#fff;color:#61718b}.tool-btn:hover{background:#eff4ff;color:#356df3}
+.msg-actions button{background:#f0f4fb;color:#52627b}
+.pinned{border-color:#d8e4fa;background:#f1f6ff;color:#365b9d}
+.reply-preview{background:#f1f5fc;border-right-color:#6b8ff0;color:#526b97}
+.feature-panel{background:#fff!important;color:#26354d!important}
+.admin-btn{border:1px solid #dce6f7;background:#f4f7ff;color:#3e68c5;border-radius:10px;padding:8px 10px;font-size:11px}
+.admin-wrap{max-height:78vh;overflow:auto}
+.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.admin-stat{background:#f5f8fd;border:1px solid #e7edf5;border-radius:14px;padding:14px}
+.admin-stat b{display:block;font-size:23px;color:#315fcb}.admin-stat span{font-size:11px;color:#8794a8}
+.admin-user{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #edf1f7;border-radius:12px;margin:8px 0;background:#fff}
+.admin-user .user{flex:1}.admin-user button{border:0;background:#fff0f0;color:#d05a66;border-radius:8px;padding:7px 9px}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-form label{margin:0!important}.admin-form input,.admin-form select{margin-top:6px}
+.admin-form .wide{grid-column:1/-1}
+.admin-add{border:0;background:#315fcb;color:#fff;padding:11px 15px;border-radius:10px;font-weight:700}
+@media(max-width:720px){.app{grid-template-columns:100px 1fr}.sidebar{min-width:100px}.side-top{padding:0 10px}.brand span,.me .user,.me .icon,.section-title,.search,.contact .user,.side-foot span{display:none}.me{margin:12px auto;padding:7px}.contacts{padding:0 5px}.contact{justify-content:center;padding:9px}.chat-head{padding:0 12px}.secure{display:none}.chat-subnav{padding:8px}.messages{padding:18px 10px}.composer{margin:0 8px 12px}.admin-grid{grid-template-columns:1fr}.admin-form{grid-template-columns:1fr}}
+
+
+/* BAM SIGNATURE / LIGHT GLASS UI */
+:root{--bam-ink:#17243c;--bam-muted:#7c8aa3;--bam-blue:#3268e9;--bam-violet:#7654e8;--bam-line:#e7edf6;--bam-surface:#fff}
+html,body{height:100%;min-height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at 82% -10%,#dce8ff 0,transparent 36%),radial-gradient(ellipse at 4% 100%,#e9e4ff 0,transparent 30%),#f4f7fc!important;color:var(--bam-ink)!important}
+.app{height:100dvh!important;max-height:100dvh;border:1px solid #e3eaf5!important;border-radius:22px;overflow:hidden;background:#f9fbff!important;box-shadow:0 28px 90px #2b477414!important}
+.sidebar{background:linear-gradient(180deg,#fff 0%,#fbfcff 100%)!important;border-left:1px solid #e6ecf5!important}
+.side-top{height:84px!important;border-bottom:1px solid #edf1f7!important}
+.logo{border-radius:15px!important;background:linear-gradient(145deg,#347bff,#7454e8)!important;box-shadow:0 9px 22px #5477df38!important}
+.brand{font-size:20px!important;letter-spacing:1.6px}
+.me{border:1px solid #e5ecf7!important;background:linear-gradient(120deg,#f6f9ff,#fff)!important;border-radius:16px!important}
+.search{border-radius:13px!important;background:#f4f7fc!important}
+.contact{border-radius:15px!important;margin:4px 0;transition:.2s}
+.contact.active{background:linear-gradient(100deg,#edf3ff,#f7f5ff)!important;box-shadow:inset -3px 0 #557bf0}
+.chat{position:relative;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;background:radial-gradient(ellipse at 50% 0,#fff 0,transparent 50%),linear-gradient(180deg,#f8faff,#f3f6fc)!important}
+.chat-head{height:82px!important;min-height:82px!important;background:#ffffffed!important;backdrop-filter:blur(18px);border-bottom:1px solid #e6ecf5!important;box-shadow:0 4px 18px #253e6508}
+.chat-head .avatar{width:46px!important;height:46px!important;box-shadow:0 4px 12px #253e6512}
+.chat-name b{font-size:15px!important;font-weight:800!important;color:#1c2b45!important}
+.secure{background:#f0f5ff;padding:7px 11px;border-radius:20px;color:#5273b8!important}
+.chat-subnav{background:#fff!important;border-bottom:1px solid #edf1f7!important}
+.chat-subnav button{border-radius:10px!important;padding:9px 14px!important}
+.chat-subnav button.active{background:#eaf1ff!important;color:#3268e9!important}
+#messages.messages{flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#b9c9e6 transparent;padding:28px clamp(18px,6vw,92px) 32px!important;gap:14px!important}
+#messages.messages::-webkit-scrollbar{width:8px}
+#messages.messages::-webkit-scrollbar-thumb{background:#c5d2e8;border:2px solid transparent;background-clip:padding-box;border-radius:20px}
+#messages.messages::-webkit-scrollbar-thumb:hover{background:#9fb4d8;border:2px solid transparent;background-clip:padding-box}
+.day{background:#fff!important;border:1px solid #e7edf6!important;color:#8794a9!important;box-shadow:0 5px 16px #2b47740a}
+.msg-row{width:100%;align-items:flex-end}
+.bubble{position:relative;max-width:min(76%,620px)!important;padding:13px 16px 10px!important;border-radius:19px 19px 19px 6px!important;background:#fff!important;border:1px solid #e5ebf4!important;box-shadow:0 7px 24px #213c650c!important;transition:transform .18s,box-shadow .18s}
+.bubble:hover{transform:translateY(-1px);box-shadow:0 12px 30px #213c6515!important}
+.mine .bubble{background:linear-gradient(145deg,#edf4ff,#f3f0ff)!important;border-color:#dce6fa!important;border-radius:19px 19px 6px 19px!important}
+.bubble p{font-size:13.5px!important;line-height:2!important;color:#263650!important}
+.meta{color:#91a0b5!important;margin-top:7px}
+.checks.read{color:#2486ef!important}
+.msg-actions{opacity:.0;transition:opacity .15s}
+.bubble:hover .msg-actions{opacity:1}
+.composer{position:relative;z-index:5;flex:0 0 auto!important;min-height:70px;margin:10px clamp(14px,4vw,55px) 20px!important;padding:11px 14px!important;background:#fff!important;border:1px solid #e1e9f4!important;border-radius:21px!important;box-shadow:0 12px 38px #233f6715,0 2px 6px #233f6708!important}
+.composer:focus-within{border-color:#b9cbf6!important;box-shadow:0 0 0 4px #4e7df012,0 14px 40px #233f6717!important}
+.composer input{color:#263650!important;font-size:14px!important}
+.composer input::placeholder{color:#9aa8bc!important}
+.action{width:38px;height:38px;display:grid;place-items:center;border-radius:12px!important;color:#7184a2!important}
+.action:hover{background:#edf3ff!important;color:#3268e9!important}
+.send{width:43px;height:43px;border-radius:15px!important;background:linear-gradient(140deg,#347bff,#7654e8)!important;box-shadow:0 8px 18px #5578df38!important}
+.jump-latest{display:none;position:absolute;z-index:8;bottom:102px;left:clamp(22px,5vw,70px);border:1px solid #dce6f5;background:#fff;color:#315fcb;border-radius:999px;padding:10px 15px;box-shadow:0 10px 28px #243f681c;font-size:12px;font-weight:800;align-items:center;gap:8px}
+.jump-latest.show{display:flex;animation:jumpIn .2s ease-out}
+@keyframes jumpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.pinned{background:#f0f5ff!important;border-color:#dce7fa!important;border-radius:13px!important}
+.modal{border-radius:22px!important}
+.login-screen{background:radial-gradient(ellipse at 50% 0,#e1eaff 0,transparent 48%),linear-gradient(135deg,#f8faff,#edf2fb)!important}
+.login-card{border-radius:26px!important;box-shadow:0 30px 90px #233e6818!important}
+@media(max-width:720px){.app{border-radius:0!important}.chat-head{height:70px!important;min-height:70px!important}#messages.messages{padding:18px 10px 24px!important}.bubble{max-width:88%!important}.composer{margin:8px 9px 12px!important;min-height:62px}.jump-latest{bottom:83px;left:16px}.msg-actions{opacity:1}}
+
+</style>
+</head>
+<body>
+
+<div class="login-screen" id="loginScreen">
+ <div class="login-card">
+  <div class="login-logo">B</div>
+  <div class="login-brand">BAM<span>.</span></div>
+  <h1>ورود امن به حساب کاربری</h1>
+  <p>برای ورود به پیام‌رسان، نام کاربری و رمز عبور خودت را وارد کن.</p>
+  <form onsubmit="login(event)">
+   <label for="loginUsername">نام کاربری</label>
+   <input id="loginUsername" autocomplete="username" placeholder="نام کاربری خود را وارد کنید" dir="ltr" required>
+   <label for="loginPassword">رمز عبور</label>
+   <input id="loginPassword" type="password" autocomplete="current-password" placeholder="رمز عبور" dir="ltr" required>
+   <button class="login-submit" type="submit">ورود به حساب <span>←</span></button>
+   <div class="login-error" id="loginError"></div>
+  </form>
+  <div class="login-security">♢ ورود اختصاصی · هر حساب فضای شخصی خودش را دارد</div>
+ </div>
+ <div class="login-bottom">BAM MESSENGER · PRIVATE PREVIEW</div>
+</div>
+
+<div class="app" id="mainApp" style="display:none">
+<aside class="sidebar">
+ <div class="side-top"><div class="brand"><div class="logo">B</div><span>BAM</span></div><div style="display:flex;gap:4px"><button class="admin-btn" id="adminOpenBtn" onclick="openAdmin()" style="display:none">پنل مدیریت</button><button class="icon" onclick="openSettings()" title="تنظیمات">⚙</button><button class="icon" onclick="logout()" title="خروج از حساب">↪</button></div></div>
+ <div class="me"><div class="avatar" id="myAvatar">ش</div><div class="user"><b id="myName">شایان رفسنجانی</b><small id="myId">@shayan.security</small></div><button class="icon" onclick="openSettings()">⋯</button></div>
+ <div class="section-title"><span>گفت‌وگوها</span><span id="sectionCount">۱</span></div>
+ <div class="search">⌕ <input id="search" placeholder="جست‌وجوی مخاطب..." oninput="filterContacts()"></div>
+ <div class="contacts" id="contacts">
+  <button class="contact active" id="peerContact" data-name="احسان فریادی"><div class="avatar" id="contactAvatar" style="background:linear-gradient(140deg,#39b9b0,#3476a5)">ا</div><div class="user"><b id="contactName">احسان فریادی</b><small id="contactId">@ehsanfaryadi</small></div><i class="dot"></i></button>
+ </div>
+ <div class="side-foot">◈ <span>نسخه آزمایشی BAM · پیام‌رسان دوحسابی</span></div>
+</aside>
+<section class="chat">
+ <header class="chat-head"><div class="avatar" id="peerAvatar" style="background:linear-gradient(140deg,#39b9b0,#3476a5)">ا</div><div class="chat-name"><b id="peerName">احسان فریادی</b><small id="peerId">@ehsanfaryadi · آنلاین</small></div><div class="secure"><i></i><span id="peerPresence">آنلاین</span></div><div class="chat-tools"><button class="icon" title="جست‌وجو در گفتگو" onclick="searchInChat()">⌕</button><button class="icon" title="تماس صوتی" onclick="fakeCall('صوتی')">☎</button><button class="icon" title="تماس تصویری" onclick="fakeCall('تصویری')">▣</button><button class="icon" title="اطلاعات گفتگو" onclick="showChatInfo()">ⓘ</button></div></header>
+ <div class="chat-subnav"><button class="active" onclick="switchView('messages',this)">پیام‌ها</button><button onclick="switchView('media',this)">رسانه‌ها</button><button onclick="switchView('files',this)">فایل‌ها</button><button onclick="switchView('links',this)">پیوندها</button></div><div class="pinned" id="pinnedBar"></div>
+ <div class="messages" id="messages"><div class="day">گفت‌وگوی شما</div><div class="empty-hint">پیام‌هایت را اینجا می‌بینی. برای شروع گفتگو یک پیام بفرست.</div>
+ </div>
+ <button id="jumpLatest" class="jump-latest" type="button" onclick="jumpToLatest()">↓ <span>رفتن به آخرین پیام‌ها</span></button>
+ <form class="composer" onsubmit="send(event)"><div class="reply-preview" id="replyPreview"></div><button class="action" type="button" title="پیوست فایل" onclick="document.getElementById('fileAttach').click()">＋</button><input id="fileAttach" type="file" hidden onchange="sendFile(event)"><button class="action" type="button" title="ارسال عکس" onclick="document.getElementById('photo').click()">▧</button><input id="photo" type="file" accept="image/*" hidden onchange="sendPhoto(event)"><button class="action" type="button" title="ضبط ویس" id="voiceButton" onclick="recordVoice()">🎙</button><input id="message" placeholder="پیامت را اینجا بنویس..." autocomplete="off"><button class="send" type="submit" title="ارسال">➤</button></form>
+</section>
+</div>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeSettings()"><form class="modal" onsubmit="saveSettings(event)"><div class="modal-head"><h2>تنظیمات پروفایل</h2><button class="icon" type="button" onclick="closeSettings()">✕</button></div><p>حساب کاربری خودت را شخصی‌سازی کن.</p><div class="profile-edit"><div class="avatar" id="editAvatar">ش</div><label class="upload">تغییر عکس پروفایل<input type="file" accept="image/*" hidden onchange="changeAvatar(event)"></label></div><label>نام نمایشی</label><input id="editName" value="شایان رفسنجانی"><label>آیدی اختصاصی</label><input id="editId" value="shayan.security" dir="ltr"><label>بیوگرافی</label><textarea id="editBio" rows="3" placeholder="چند کلمه درباره خودت..."></textarea><button class="save">ذخیره تغییرات</button></form></div>
+
+<div class="modal-bg" id="adminBg" onclick="if(event.target===this)closeAdmin()">
+ <div class="modal admin-wrap" style="width:min(100%,720px)">
+  <div class="modal-head"><h2>پنل مدیریت BAM</h2><button class="icon" onclick="closeAdmin()">✕</button></div>
+  <p>مدیریت کاربران، حساب‌ها و دسترسی‌های پیام‌رسان</p>
+  <div class="admin-grid"><div class="admin-stat"><b id="adminUserCount">۲</b><span>کاربران ثبت‌شده</span></div><div class="admin-stat"><b id="adminMessageCount">۰</b><span>کل پیام‌ها</span></div><div class="admin-stat"><b>فعال</b><span>وضعیت پنل</span></div></div>
+  <h3 style="font-size:14px;margin:18px 0 10px">افزودن کاربر جدید</h3>
+  <form class="admin-form" onsubmit="addUser(event)">
+   <label>نام و نام خانوادگی<input id="newName" required placeholder="مثلاً علی رضایی"></label>
+   <label>نام کاربری / آیدی<input id="newId" required dir="ltr" placeholder="ali.rezaei"></label>
+   <label>رمز عبور اولیه<input id="newPass" required minlength="4" dir="ltr" placeholder="حداقل ۴ کاراکتر"></label>
+   <label>نقش کاربر<select id="newRole"><option value="user">کاربر عادی</option><option value="admin">مدیر</option></select></label>
+   <label class="wide">بیوگرافی<input id="newBio" placeholder="معرفی کوتاه کاربر"></label>
+   <button class="admin-add wide" type="submit">＋ ایجاد حساب کاربری</button>
+  </form>
+  <h3 style="font-size:14px;margin:22px 0 10px">فهرست کاربران</h3>
+  <div id="adminUsers"></div>
+ </div>
+</div>
+<div class="notice" id="notice"></div>
+<script>
+const STORAGE_KEY='bam_preview_v2';
+let current=0, profiles=[
+ {name:'شایان رفسنجانی',id:'shayan.security',initial:'ش',bio:'Less Talk, More Work'},
+ {name:'احسان فریادی',id:'ehsanfaryadi',initial:'ا',bio:''}
+];
+const credentials={'shayan.security':'shayan1339','ehsanfaryadi':'ehsan1231'};
+let selectedPeer=1;
+let avatarData=['',''], messages=[], replyTo=null, mediaRecorder=null, voiceChunks=[], activeView='messages';
+function loadData(){try{let d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');if(d.profiles)profiles=d.profiles;if(d.avatars)avatarData=d.avatars;if(d.messages)messages=d.messages;profiles.forEach((p,i)=>{if(!p.role)p.role=i===0?'admin':'user';if(!avatarData[i])avatarData[i]='';});}catch(e){}}
+function saveData(){
+ const payload={profiles,avatars:avatarData,messages};
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(payload));
+ // همگام‌سازی فوری بین تب‌های BAM در همین مرورگر و همین مبدأ
+ try{if(window.bamChannel)window.bamChannel.postMessage({type:'bam-sync',payload});}catch(e){}
+}
+function applySharedData(payload){
+ if(!payload||!Array.isArray(payload.profiles)||!Array.isArray(payload.messages))return;
+ const oldPeerId=profiles[selectedPeer]?.id;
+ profiles=payload.profiles;
+ avatarData=Array.isArray(payload.avatars)?payload.avatars:profiles.map(()=> '');
+ messages=payload.messages;
+ messages.forEach(m=>{if(!Array.isArray(m.readBy))m.readBy=[];});
+ if(current>=profiles.length){logout();return;}
+ const peerIndex=profiles.findIndex((p,i)=>i!==current&&p.id===oldPeerId);
+ selectedPeer=peerIndex>=0?peerIndex:profiles.findIndex((p,i)=>i!==current);
+ if(document.getElementById('mainApp').style.display!=='none'&&profiles[selectedPeer]){
+  renderAccount();
+  markIncomingRead();
+  renderMessages();
+  if(document.getElementById('adminBg').style.display==='grid')renderAdmin();
+ }
+}
+// BroadcastChannel برای تب‌های باز؛ storage event به‌عنوان مسیر جایگزین
+try{
+ window.bamChannel=('BroadcastChannel' in window)?new BroadcastChannel('bam_live_sync_v1'):null;
+ if(window.bamChannel)window.bamChannel.addEventListener('message',e=>{if(e.data?.type==='bam-sync')applySharedData(e.data.payload);});
+}catch(e){window.bamChannel=null;}
+window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY&&e.newValue){try{applySharedData(JSON.parse(e.newValue));}catch(err){}}});
+function getPeer(){return profiles[selectedPeer]||profiles.find((p,i)=>i!==current)||null;}
+function selectPeer(index){if(index===current)return;selectedPeer=index;renderAccount();markIncomingRead();renderMessages();setupChatScroll();}
+function login(e){e.preventDefault();const username=document.getElementById('loginUsername').value.trim().toLowerCase(),password=document.getElementById('loginPassword').value,idx=profiles.findIndex(p=>p.id.toLowerCase()===username);if(idx<0||((profiles[idx].password||credentials[username])!==password)){document.getElementById('loginError').textContent='نام کاربری یا رمز عبور صحیح نیست.';return;}current=idx;selectedPeer=profiles.findIndex((p,i)=>i!==current);document.getElementById('loginError').textContent='';document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='grid';document.getElementById('loginPassword').value='';document.getElementById('adminOpenBtn').style.display=profiles[current].role==='admin'?'inline-block':'none';renderAccount();markIncomingRead();renderMessages();setupChatScroll();}
+function renderAccount(){const p=profiles[current],peer=profiles[selectedPeer];if(!peer)return;setAvatar('myAvatar',p,current);setAvatar('peerAvatar',peer,selectedPeer);document.getElementById('myName').textContent=p.name;document.getElementById('myId').textContent='@'+p.id;document.getElementById('peerName').textContent=peer.name;document.getElementById('peerId').textContent='@'+peer.id;document.getElementById('peerPresence').textContent='آخرین بازدید: اخیراً';document.getElementById('sectionCount').textContent=String(profiles.length-1);renderContacts();} 
+function renderContacts(){const host=document.getElementById('contacts');host.innerHTML='';profiles.forEach((p,i)=>{if(i===current)return;let b=document.createElement('button');b.className='contact'+(i===selectedPeer?' active':'');b.onclick=()=>selectPeer(i);let av=document.createElement('div');av.className='avatar';av.textContent=p.initial||p.name.slice(0,1);if(avatarData[i])av.style.backgroundImage='url('+avatarData[i]+')';av.style.backgroundSize='cover';let u=document.createElement('div');u.className='user';let n=document.createElement('b');n.textContent=p.name;let id=document.createElement('small');id.textContent='@'+p.id;u.append(n,id);b.append(av,u);host.appendChild(b);});}
+function setAvatar(id,p,index){let el=document.getElementById(id);if(!el)return;el.textContent=p.initial||p.name.slice(0,1);el.style.backgroundImage=avatarData[index]?'url('+avatarData[index]+')':'';el.style.backgroundSize='cover';}
+function logout(){document.getElementById('mainApp').style.display='none';document.getElementById('loginScreen').style.display='grid';document.getElementById('loginUsername').value='';document.getElementById('loginPassword').value='';document.getElementById('loginError').textContent='';}
+function pairMessages(){return messages.filter(m=>(m.from===current&&(m.to===selectedPeer||m.to===undefined))||(m.from===selectedPeer&&(m.to===current||m.to===undefined)));}
+function markIncomingRead(){let changed=false;messages.forEach(m=>{if(m.from===selectedPeer&&(m.to===current||m.to===undefined)&&!m.readBy.includes(current)){m.readBy.push(current);changed=true;}});if(changed)saveData();}
+function send(e){e.preventDefault();let input=document.getElementById('message'),v=input.value.trim();if(!v)return;const m={id:Date.now()+Math.random(),from:current,to:selectedPeer,text:v,type:'text',time:Date.now(),readBy:[],replyTo};messages.push(m);input.value='';replyTo=null;document.getElementById('replyPreview').classList.remove('show');saveData();renderMessages();}
+function addMediaMessage(type,url,name){messages.push({id:Date.now()+Math.random(),from:current,to:selectedPeer,type,url,name,time:Date.now(),readBy:[],replyTo});replyTo=null;document.getElementById('replyPreview').classList.remove('show');saveData();renderMessages();}
+function renderMessages(){const box=document.getElementById('messages');const wasNearBottom=(box.scrollHeight-box.scrollTop-box.clientHeight)<100;box.innerHTML='<div class="day">گفت‌وگوی شما</div>';let list=pairMessages();if(activeView!=='messages'){list=list.filter(m=>activeView==='media'?['photo','voice'].includes(m.type):activeView==='files'?m.type==='file':m.type==='link');}
+if(!list.length){let h=document.createElement('div');h.className='empty-hint';h.textContent=activeView==='messages'?'پیام‌هایت را اینجا می‌بینی. برای شروع گفتگو یک پیام بفرست.':'هنوز موردی در این بخش وجود ندارد.';box.appendChild(h);}
+list.forEach(m=>{let row=document.createElement('div');row.className='msg-row'+(m.from===current?' mine':'');let b=document.createElement('div');b.className='bubble';if(m.replyTo){let original=messages.find(x=>x.id===m.replyTo);if(original){let rp=document.createElement('div');rp.className='reply-preview show';rp.textContent='پاسخ به: '+(original.text||labelFor(original));b.appendChild(rp);}}
+if(m.type==='text'){let p=document.createElement('p');p.textContent=m.text;b.appendChild(p);}else if(m.type==='photo'){let img=document.createElement('img');img.src=m.url;img.className='photo';b.appendChild(img);}else if(m.type==='voice'){let au=document.createElement('audio');au.controls=true;au.src=m.url;au.style.maxWidth='230px';b.appendChild(au);}else{let a=document.createElement('a');a.href=m.url;a.download=m.name||'file';a.textContent='📎 '+(m.name||'فایل پیوست');a.style.color='white';b.appendChild(a);}
+let meta=document.createElement('div');meta.className='meta';meta.textContent=new Date(m.time).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});if(m.from===current){let check=document.createElement('span');check.className='checks '+(m.readBy.includes(1-current)?'read':'sent');check.textContent=m.readBy.includes(1-current)?'✓✓':'✓';check.title=m.readBy.includes(1-current)?'خوانده شده':'ارسال شده؛ هنوز خوانده نشده';meta.appendChild(check);}b.appendChild(meta);
+if(m.reaction){let r=document.createElement('div');r.className='status-note';r.textContent='واکنش: '+m.reaction;b.appendChild(r);}let actions=document.createElement('div');actions.className='msg-actions';[['↩','پاسخ',()=>replyMessage(m)],['♡','واکنش',()=>reactMessage(m)],...(m.from===current?[['✎','ویرایش',()=>editMessage(m)],['⌫','حذف',()=>deleteMessage(m)]]:[]),['⌖','سنجاق',()=>pinMessage(m)],['⋯','بیشتر',()=>moreMessage(m) ]].forEach(([ic,title,fn])=>{let bt=document.createElement('button');bt.textContent=ic;bt.title=title;bt.onclick=fn;actions.appendChild(bt);});b.appendChild(actions);row.appendChild(b);box.appendChild(row);});const nearBottom=wasNearBottom;const jump=document.getElementById('jumpLatest');if(nearBottom){requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight;jump?.classList.remove('show');});}else{jump?.classList.add('show');}updatePinned();}
+function labelFor(m){return m.type==='photo'?'تصویر':m.type==='voice'?'پیام صوتی':m.type==='file'?'فایل پیوست':m.text||'';}
+function replyMessage(m){replyTo=m.id;let el=document.getElementById('replyPreview');el.textContent='در پاسخ به: '+labelFor(m)+'  ×';el.classList.add('show');document.getElementById('message').focus();}
+function editMessage(m){let v=prompt('متن جدید پیام:',m.text||'');if(v!==null&&v.trim()){m.text=v.trim();m.edited=true;saveData();renderMessages();}}
+function deleteMessage(m){if(confirm('این پیام برای هر دو طرف حذف شود؟')){messages=messages.filter(x=>x.id!==m.id);saveData();renderMessages();}}
+function reactMessage(m){let v=prompt('واکنش خود را وارد کن (مثلاً ❤️ 😂 👍):',m.reaction||'❤️');if(v!==null){m.reaction=v;saveData();renderMessages();}}
+function pinMessage(m){messages.forEach(x=>x.pinned=false);m.pinned=true;saveData();updatePinned();notify('پیام سنجاق شد.');}
+function updatePinned(){let m=messages.find(x=>x.pinned),el=document.getElementById('pinnedBar');if(m){el.textContent='📌 پیام سنجاق‌شده: '+labelFor(m);el.classList.add('show');}else el.classList.remove('show');}
+function moreMessage(m){let choice=prompt('عملیات: copy = کپی متن | forward = فوروارد نمایشی | cancel = انصراف','copy');if(choice==='copy'&&m.text){navigator.clipboard?.writeText(m.text);notify('متن پیام کپی شد.');}else if(choice==='forward'){messages.push({...m,id:Date.now()+Math.random(),from:current,time:Date.now(),readBy:[],pinned:false});saveData();renderMessages();notify('پیام در همین گفت‌وگو فوروارد شد.');}}
+function sendPhoto(e){let f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){notify('فقط فایل تصویری انتخاب کن.');return;}addMediaMessage('photo',URL.createObjectURL(f),f.name);e.target.value='';}
+function sendFile(e){let f=e.target.files[0];if(!f)return;addMediaMessage('file',URL.createObjectURL(f),f.name);e.target.value='';}
+async function recordVoice(){const btn=document.getElementById('voiceButton');if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();btn.classList.remove('recording');btn.textContent='🎙';return;}if(!navigator.mediaDevices?.getUserMedia){notify('مرورگر یا اتصال امن اجازه دسترسی به میکروفون نمی‌دهد.');return;}try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});voiceChunks=[];mediaRecorder=new MediaRecorder(stream);mediaRecorder.ondataavailable=e=>voiceChunks.push(e.data);mediaRecorder.onstop=()=>{let blob=new Blob(voiceChunks,{type:'audio/webm'}),url=URL.createObjectURL(blob);addMediaMessage('voice',url,'voice.webm');stream.getTracks().forEach(t=>t.stop());};mediaRecorder.start();btn.classList.add('recording');btn.textContent='■';notify('در حال ضبط؛ برای پایان دوباره روی دکمه بزن.');}catch(e){notify('دسترسی میکروفون داده نشد.');}}
+function searchInChat(){let q=prompt('عبارت مورد جست‌وجو را بنویس:');if(!q)return;let found=messages.filter(m=>(m.text||'').includes(q));notify(found.length+' پیام مطابق پیدا شد.');}
+function showChatInfo(){alert('گفت‌وگوی خصوصی با '+profiles[1-current].name+'\nآیدی: @'+profiles[1-current].id+'\nپیام‌ها در این پیش‌نمایش روی همین مرورگر ذخیره می‌شوند.');}
+function fakeCall(type){notify('رابط تماس '+type+' در نسخه نمایشی است؛ تماس واقعی به سرور و WebRTC نیاز دارد.');}
+function switchView(view,btn){activeView=view;document.querySelectorAll('.chat-subnav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderMessages();}
+function openSettings(){let p=profiles[current];document.getElementById('editName').value=p.name;document.getElementById('editId').value=p.id;document.getElementById('editBio').value=p.bio;document.getElementById('editAvatar').textContent=p.initial;document.getElementById('editAvatar').style.backgroundImage=avatarData[current]?'url('+avatarData[current]+')':'';document.getElementById('modalBg').style.display='grid';}
+function closeSettings(){document.getElementById('modalBg').style.display='none';}
+function saveSettings(e){e.preventDefault();let p=profiles[current];p.name=document.getElementById('editName').value.trim()||p.name;p.id=document.getElementById('editId').value.trim().replace(/^@/,'')||p.id;p.bio=document.getElementById('editBio').value;saveData();renderAccount();closeSettings();notify('پروفایل ذخیره شد.');}
+function changeAvatar(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{avatarData[current]=r.result;document.getElementById('editAvatar').style.backgroundImage='url('+r.result+')';document.getElementById('editAvatar').textContent='';saveData();renderAccount();};r.readAsDataURL(f);}
+function filterContacts(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#contacts .contact').forEach(el=>{el.style.display=el.textContent.toLowerCase().includes(q)?'flex':'none';});}
+function notify(t){let n=document.getElementById('notice');n.textContent=t;n.style.display='block';clearTimeout(window.nt);window.nt=setTimeout(()=>n.style.display='none',3000);}
+
+function openAdmin(){if(profiles[current]?.role!=='admin'){notify('دسترسی مدیر ندارید.');return;}renderAdmin();document.getElementById('adminBg').style.display='grid';}
+function closeAdmin(){document.getElementById('adminBg').style.display='none';}
+function renderAdmin(){document.getElementById('adminUserCount').textContent=profiles.length;document.getElementById('adminMessageCount').textContent=messages.length;let host=document.getElementById('adminUsers');host.innerHTML='';profiles.forEach((p,i)=>{let row=document.createElement('div');row.className='admin-user';let av=document.createElement('div');av.className='avatar';av.style.width='38px';av.style.height='38px';av.textContent=p.initial||p.name.slice(0,1);let u=document.createElement('div');u.className='user';let b=document.createElement('b');b.textContent=p.name;let sm=document.createElement('small');sm.textContent='@'+p.id+' · '+(p.role==='admin'?'مدیر':'کاربر');u.append(b,sm);row.append(av,u);if(i!==0){let del=document.createElement('button');del.textContent='حذف کاربر';del.onclick=()=>removeUser(i);row.append(del);}host.append(row);});}
+function addUser(e){e.preventDefault();if(profiles[current]?.role!=='admin')return;let name=document.getElementById('newName').value.trim(),id=document.getElementById('newId').value.trim().toLowerCase().replace(/^@/,''),password=document.getElementById('newPass').value,role=document.getElementById('newRole').value,bio=document.getElementById('newBio').value.trim();if(profiles.some(p=>p.id.toLowerCase()===id)){notify('این نام کاربری قبلاً ثبت شده است.');return;}if(!/^[a-z0-9._]{3,30}$/.test(id)){notify('آیدی باید ۳ تا ۳۰ حرف انگلیسی، عدد، نقطه یا زیرخط باشد.');return;}profiles.push({name,id,password,initial:name.slice(0,1),bio,role});avatarData.push('');saveData();e.target.reset();renderAdmin();renderContacts();notify('حساب کاربری جدید ایجاد شد.');}
+function removeUser(i){if(i===current||profiles[i]?.role==='admin'){notify('این حساب قابل حذف نیست.');return;}if(!confirm('این کاربر و پیام‌های مرتبط با او حذف شوند؟'))return;profiles.splice(i,1);avatarData.splice(i,1);messages=messages.filter(m=>m.from!==i&&m.to!==i);messages.forEach(m=>{if(m.from>i)m.from--;if(m.to>i)m.to--;});selectedPeer=profiles.findIndex((p,j)=>j!==current);saveData();renderAdmin();renderAccount();renderMessages();notify('کاربر حذف شد.');}
+
+
+function jumpToLatest(){const box=document.getElementById('messages');box.scrollTo({top:box.scrollHeight,behavior:'smooth'});document.getElementById('jumpLatest')?.classList.remove('show');}
+function setupChatScroll(){const box=document.getElementById('messages');if(!box||box.dataset.scrollReady)return;box.dataset.scrollReady='1';box.addEventListener('scroll',()=>{const nearBottom=(box.scrollHeight-box.scrollTop-box.clientHeight)<100;if(nearBottom)document.getElementById('jumpLatest')?.classList.remove('show');});}
+
+loadData();
+</script></body></html>
